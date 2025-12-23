@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PteroFlow - Auto Provisioning System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ptero<span>Flow</span></h1>
+            <p>Automated High-Performance Cloud Hosting</p>
+        </header>
+
+        <div class="steps-indicator">
+            <div class="step active" id="s1">1</div>
+            <div class="step" id="s2">2</div>
+            <div class="step" id="s3">3</div>
+            <div class="step" id="s4">4</div>
+        </div>
+
+        <div class="main-card">
+            
+            <section id="step-1" class="flow-step active">
+                <h3>Konfigurasi Akun</h3>
+                <div class="form-group">
+                    <label>Username Panel</label>
+                    <input type="text" id="ptero-user" placeholder="Contoh: userganteng123" autocomplete="off">
+                    <small>Gunakan huruf dan angka saja, tanpa spasi.</small>
+                </div>
+                <button onclick="navTo(2)" class="btn-primary">Lanjut Pilih Paket</button>
+            </section>
+
+            <section id="step-2" class="flow-step">
+                <h3>Pilih Paket Server</h3>
+                <div class="grid-packages" id="package-list">
+                    </div>
+                <button onclick="navTo(1)" class="btn-secondary">Kembali</button>
+            </section>
+
+            <section id="step-3" class="flow-step text-center">
+                <h3>Selesaikan Pembayaran</h3>
+                <div id="qris-container">
+                    <div class="timer" id="timer">05:00</div>
+                    <div class="qris-box">
+                        <img id="qris-img" src="https://via.placeholder.com/250x300?text=Generating+QRIS..." alt="QRIS">
+                    </div>
+                    <div class="price-display">Total: <span id="total-price">Rp 0</span></div>
+                    <p class="status-text pulse" id="payment-status">Menunggu Pembayaran...</p>
+                </div>
+                <button onclick="cancelOrder()" class="btn-danger">Batalkan</button>
+            </section>
+
+            <section id="step-4" class="flow-step text-center">
+                <div id="provisioning-loader">
+                    <div class="spinner"></div>
+                    <p>Sedang membuat server anda...</p>
+                </div>
+                <div id="success-result" class="hidden">
+                    <div class="success-icon">✓</div>
+                    <h3>Server Berhasil Dibuat!</h3>
+                    <div class="result-details">
+                        <p><strong>Username:</strong> <span id="res-user"></span></p>
+                        <p><strong>Password:</strong> <span id="res-pass"></span></p>
+                        <p><strong>Server ID:</strong> <span id="res-id"></span></p>
+                    </div>
+                    <a href="#" id="res-link" target="_blank" class="btn-primary">Buka Panel</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div id="notif" class="notif"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
